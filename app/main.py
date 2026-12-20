@@ -11,7 +11,7 @@ settings = get_settings()
 app = FastAPI(
     title="iFresh API",
     version="1.0.0",
-    docs_url="/docs" if settings.app_env != "production" else None,
+    docs_url="/docs",
 )
 
 app.add_middleware(
