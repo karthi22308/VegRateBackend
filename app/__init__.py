@@ -1,0 +1,1 @@
+"""iFresh FastAPI application."""

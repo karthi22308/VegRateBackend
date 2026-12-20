@@ -1,0 +1,16 @@
+CREATE INDEX IX_Users_IsActive ON dbo.Users(IsActive);
+CREATE INDEX IX_UserRoles_RoleId ON dbo.UserRoles(RoleId);
+CREATE INDEX IX_ExternalLogins_UserId ON dbo.ExternalLogins(UserId);
+CREATE INDEX IX_UserSessions_UserExpires ON dbo.UserSessions(UserId, ExpiresAt);
+CREATE INDEX IX_Products_CategoryVisible ON dbo.Products(CategoryId, IsVisible, IsAvailable);
+CREATE INDEX IX_Products_DisplayOrder ON dbo.Products(DisplayOrder);
+CREATE INDEX IX_ProductPriceHistory_ProductChanged ON dbo.ProductPriceHistory(ProductId, ChangedAt DESC);
+CREATE INDEX IX_Orders_CreatedAt ON dbo.Orders(CreatedAt DESC);
+CREATE INDEX IX_Orders_Status ON dbo.Orders(OrderStatus);
+CREATE INDEX IX_Orders_PaymentStatus ON dbo.Orders(PaymentStatus);
+CREATE INDEX IX_Orders_Phone ON dbo.Orders(PhoneSnapshot);
+CREATE INDEX IX_OrderItems_OrderId ON dbo.OrderItems(OrderId);
+CREATE INDEX IX_OrderStatusHistory_OrderChanged ON dbo.OrderStatusHistory(OrderId, ChangedAt DESC);
+CREATE INDEX IX_Payments_OrderId ON dbo.Payments(OrderId);
+CREATE INDEX IX_PaymentTransactions_PaymentId ON dbo.PaymentTransactions(PaymentId);
+CREATE INDEX IX_AuditLogs_CreatedAt ON dbo.AuditLogs(CreatedAt DESC);
