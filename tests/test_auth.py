@@ -164,6 +164,33 @@ def test_registration_creates_customer_role_hash_and_session(auth_client):
         ]
 
 
+def test_production_session_cookie_allows_credentialed_cross_site_requests(
+    auth_client, monkeypatch
+):
+    client, _ = auth_client
+    monkeypatch.setattr(
+        auth_api,
+        "get_settings",
+        lambda: SimpleNamespace(
+            app_env="production",
+            google_client_id="test-google-client",
+            allowed_origins=["https://www.ifresh.food"],
+        ),
+    )
+
+    response = client.post(
+        "/api/v1/auth/register",
+        json=registration_payload(),
+        headers=origin_headers(),
+    )
+
+    cookie = response.headers["set-cookie"].lower()
+    assert response.status_code == 201
+    assert "httponly" in cookie
+    assert "secure" in cookie
+    assert "samesite=none" in cookie
+
+
 def test_registration_rejects_duplicate_email_case_insensitively(auth_client):
     client, _ = auth_client
     first = client.post(

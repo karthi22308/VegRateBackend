@@ -57,6 +57,10 @@ Identity when supported by the network, driver and database login setup.
 - Passwords use Argon2id.
 - Session identifiers are random and only SHA-256 hashes are stored.
 - Cookies are HttpOnly and Secure in production.
+- Production session cookies use `SameSite=None` for credentialed frontend/API
+  requests. Prefer a custom API domain under `ifresh.food` instead of the
+  cross-site Azure default hostname, which some browsers block as a third-party
+  cookie.
 - Google ID tokens are verified server-side against `GOOGLE_CLIENT_ID`. A
   verified Google email can link only to an existing verified customer account
   without privileged roles; otherwise the customer must sign in to the existing

@@ -38,7 +38,7 @@ def create_app_session(db: Session, response: Response, user: User) -> None:
         token,
         httponly=True,
         secure=settings.app_env == "production",
-        samesite="lax",
+        samesite="none" if settings.app_env == "production" else "lax",
         path="/",
         max_age=12 * 60 * 60,
     )
