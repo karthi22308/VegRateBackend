@@ -14,6 +14,10 @@ python -m scripts.seed_sample_catalog
 uvicorn app.main:app --reload --port 8000
 ```
 
+The sample catalog command looks for `src/data/generated-prices.json` under the
+backend repository root. If the catalog is stored elsewhere, pass its path with
+`python -m scripts.seed_sample_catalog --seed-file C:\path\to\generated-prices.json`.
+
 The API documentation is at `http://localhost:8000/docs`. Use `.env` for local
 secrets only. Never commit a real database URL or API key.
 Create the first local administrator in a separate terminal with

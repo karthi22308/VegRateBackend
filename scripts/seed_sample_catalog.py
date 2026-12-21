@@ -1,3 +1,4 @@
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -10,11 +11,25 @@ from app.models import Category, Product, ProductPriceHistory
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Seed the database from a sample catalog JSON file.")
+    parser.add_argument(
+        "--seed-file",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "src" / "data" / "generated-prices.json",
+        help="Path to generated-prices.json (defaults to <backend-root>/src/data/generated-prices.json)",
+    )
+    args = parser.parse_args()
+
     settings = get_settings()
     # if settings.app_env != "development":
     #     raise RuntimeError("Sample catalog seeding is permitted only with APP_ENV=development")
 
-    seed_path = Path(__file__).resolve().parents[2] / "src" / "data" / "generated-prices.json"
+    seed_path = args.seed_file
+    if not seed_path.is_file():
+        raise FileNotFoundError(
+            f"Sample catalog not found at {seed_path}. "
+            "Place generated-prices.json under <backend-root>/src/data or pass --seed-file."
+        )
     document = json.loads(seed_path.read_text(encoding="utf-8"))
     if document.get("isSampleData") is not True:
         raise ValueError(f"{seed_path} is not marked as sample data")
