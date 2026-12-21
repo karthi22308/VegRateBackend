@@ -57,7 +57,21 @@ Identity when supported by the network, driver and database login setup.
 - Passwords use Argon2id.
 - Session identifiers are random and only SHA-256 hashes are stored.
 - Cookies are HttpOnly and Secure in production.
-- Google subjects are verified server-side and account linking does not trust
-  an unverified email claim.
+- Google ID tokens are verified server-side against `GOOGLE_CLIENT_ID`. A
+  verified Google email can link only to an existing verified customer account
+  without privileged roles; otherwise the customer must sign in to the existing
+  account first. New Google accounts receive only the regular `user` role.
+- State-changing authentication and checkout requests require an allowed
+  browser origin. CORS remains restricted to the configured frontend origin.
+- Registration and login are rate limited per client IP in each API process.
+  Configure a shared ingress/API-gateway rate limit for multi-worker or
+  multi-instance production deployments.
 - Public order and tracking endpoints require backend validation.
 - Razorpay secrets are server-only and webhook signatures are verified.
+
+Set `GOOGLE_CLIENT_ID` in the backend environment and
+`NEXT_PUBLIC_GOOGLE_CLIENT_ID` in the frontend build environment to the same
+Google OAuth Web application client ID. Production uses
+`FRONTEND_URL=https://www.ifresh.food`; the frontend API base variables must
+point to the actual FastAPI origin. Never expose backend secrets through
+`NEXT_PUBLIC_` variables.

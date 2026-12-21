@@ -19,6 +19,7 @@ class User(Base):
     FullName: Mapped[str] = mapped_column(String(150))
     Email: Mapped[str | None] = mapped_column(String(320), unique=True)
     PhoneNumber: Mapped[str | None] = mapped_column(String(20), unique=True)
+    ProfileImageUrl: Mapped[str | None] = mapped_column(String(2048))
     PasswordHash: Mapped[str | None] = mapped_column(String(255))
     IsEmailVerified: Mapped[bool] = mapped_column(Boolean, default=False)
     IsPhoneVerified: Mapped[bool] = mapped_column(Boolean, default=False)

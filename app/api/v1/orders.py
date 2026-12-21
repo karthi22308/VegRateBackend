@@ -10,7 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.config import get_settings
-from app.core.dependencies import get_current_user, get_optional_user, require_roles
+from app.core.dependencies import get_current_user, require_roles, require_trusted_origin
 from app.models import Category, Order, OrderItem, OrderStatusHistory, Payment, Product, StoreSetting, User
 from pydantic import BaseModel, Field
 
@@ -158,7 +158,12 @@ def generate_invoice(db: Session) -> str:
 
 
 @router.post("/orders", status_code=201)
-def create_order(payload: CreateOrder, db: Session = Depends(get_db), user: User | None = Depends(get_optional_user)):
+def create_order(
+    payload: CreateOrder,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_roles("user")),
+    _: None = Depends(require_trusted_origin),
+):
     settings = db.scalar(select(StoreSetting).where(StoreSetting.IsActive == True))
     if not settings or not settings.StoreOpen:
         raise HTTPException(status_code=409, detail="Wholesale ordering is currently paused")
@@ -174,6 +179,8 @@ def create_order(payload: CreateOrder, db: Session = Depends(get_db), user: User
 
     existing = db.scalar(select(Order).where(Order.IdempotencyKey == payload.idempotency_key))
     if existing:
+        if existing.UserId != user.UserId:
+            raise HTTPException(status_code=409, detail="Idempotency key is already associated with another order")
         result = _serialize_order(db, existing)
         result["deduplicated"] = True
         return result

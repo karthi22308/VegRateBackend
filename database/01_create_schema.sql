@@ -19,6 +19,7 @@ CREATE TABLE dbo.Users (
     FullName NVARCHAR(150) NOT NULL,
     Email NVARCHAR(320) NULL,
     PhoneNumber NVARCHAR(20) NULL,
+    ProfileImageUrl NVARCHAR(2048) NULL,
     PasswordHash NVARCHAR(255) NULL,
     IsEmailVerified BIT NOT NULL CONSTRAINT DF_Users_IsEmailVerified DEFAULT (0),
     IsPhoneVerified BIT NOT NULL CONSTRAINT DF_Users_IsPhoneVerified DEFAULT (0),

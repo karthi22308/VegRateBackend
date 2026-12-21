@@ -53,3 +53,8 @@ alembic upgrade head
 The initial Alembic migrations execute the same schema and seed scripts. Future
 schema changes must update both the SQL scripts and Alembic migrations when
 they represent the baseline database.
+
+The optional `Users.ProfileImageUrl` column is part of the current baseline.
+Revision `20261221_0003` adds it to databases created from the earlier baseline;
+the nullable field is retained when downgrading to avoid discarding profile
+data.

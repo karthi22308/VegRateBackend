@@ -1,13 +1,20 @@
 from datetime import datetime, timezone
-from fastapi import Cookie, Depends, HTTPException, status
+from fastapi import Cookie, Depends, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from app.core.config import get_settings
 from app.core.database import get_db
 from app.core.security import hash_session_token
 from app.models import Role, User, UserRole, UserSession
 
 
 SESSION_COOKIE = "ifresh_session"
+
+
+def require_trusted_origin(request: Request) -> None:
+    origin = request.headers.get("origin")
+    if not origin or origin not in get_settings().allowed_origins:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Request origin is not allowed")
 
 
 def get_current_user(
